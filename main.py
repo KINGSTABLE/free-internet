@@ -1,10 +1,9 @@
-import asyncio
-import pproxy.server
+import sys
+import pproxy
 
-async def main():
-    # SOCKS5 proxy with credentials (username: 'proxyuser', password: 'proxypass123')
-    # Listens on port 1080 - configure this in Koyeb service settings to expose TCP port 1080
-    await pproxy.server.serve_forever('socks5://0.0.0.0:1080 -u proxyuser -p proxypass123')
+# Run the SOCKS5 proxy with auth: user 'proxyuser', pass 'proxypass123'
+# Change these if you want stronger creds – redeploy after edit
+args = ['-l', 'socks5://0.0.0.0:1080', '-u', 'proxyuser', '-p', 'proxypass123', '-v']  # -v for some logs if needed
 
-if __name__ == '__main__':
-    asyncio.run(main())
+sys.argv[1:] = args  # Trick pproxy into thinking these are CLI args
+pproxy.main()  # This starts the server and blocks forever (perfect for Koyeb worker)
